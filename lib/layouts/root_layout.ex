@@ -73,6 +73,8 @@ defmodule Site.RootLayout do
         <script>
           <%= Phoenix.HTML.raw(@boot_script) %>
         </script>
+        <script src="/js/sequins.js" defer>
+        </script>
         <script src="/js/site.js" defer>
         </script>
         <script
@@ -88,11 +90,13 @@ defmodule Site.RootLayout do
         <a class="skip" href="#content">Skip to content</a>
 
         <header :if={@home?} class="hero" data-hero>
-          <div class="sequins" aria-hidden="true"></div>
-          <a href="/" class="hero__mark" aria-label="mendokusai! home">
-            <.wordmark class="wordmark--hero" />
-          </a>
-          <p class="hero__sub">Ryan Pauley · internet::applications</p>
+          <canvas class="sequins" data-sequins aria-hidden="true"></canvas>
+          <div class="hero__inner">
+            <a href="/" class="hero__mark" aria-label="mendokusai! home">
+              <.wordmark class="wordmark--hero" />
+            </a>
+            <p class="hero__sub">Ryan Pauley · internet::applications</p>
+          </div>
         </header>
 
         <div class="shell">

@@ -46,7 +46,9 @@ Placement is `margin` (default; beside the text, out in the gutter on wide scree
 - **Manifesto:** `_pages/manifesto.md`. The first numbered list renders as the big tenets.
 - **Sightings:** `_data/sightings.yml`.
 - **Footer links:** `lib/components.ex`.
-- **Sequin texture:** `extra/images/sequins.webp` (currently a mirrored frame of the old GIF; swap in the real one).
+- **Sequins:** generated in `extra/js/sequins.js` (banner, ripples, the obnoxious page tile, the three missing sequins). Sequin size, banner height and every font size are knobs at the top of `extra/css/site.css`; `--scale: 0.8` shrinks all the type 20%.
+- **Docked wordmark texture:** `extra/images/sequins.webp` (fills the sidebar letters).
+- **Hand-drawn chrome:** `extra/doodles/chrome/` (arrow, underline, circle). Placeholders; replace with your reMarkable versions, see the README in there.
 - **Social card:** `extra/images/og.jpg` (1200×630).
 - **Analytics:** set `config :site, goatcounter: "<code>"` in `config/config.exs`.
 - **The 2016 site:** `extra/2016/`, served at `/2016/`. Don't touch it; it's a museum.

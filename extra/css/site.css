@@ -20,6 +20,33 @@
   font-display: swap;
 }
 
+/* ---------- Knobs ------------------------------------------------------
+   Tweak sizes here. --scale nudges every non-pixel size at once
+   (0.8 = 20% smaller). Departure Mono stays on its 11px grid (--pixel-*). */
+
+:root {
+  --scale: 1;
+
+  --text-small: calc(0.95rem * var(--scale));
+  --text-body: calc(1rem * var(--scale));
+  --text-lede: calc(1rem * var(--scale));
+  --text-h3: calc(1.12rem * var(--scale));
+  --text-h2: calc(1.3rem * var(--scale));
+  --text-h1: calc(clamp(1.6rem, 4vw, 2.2rem) * var(--scale));
+  --text-title: calc(clamp(1.7rem, 4.4vw, 2.4rem) * var(--scale));
+  --text-tenet: calc(clamp(1.5rem, 3.7vw, 2.5rem) * var(--scale));
+  --text-wordmark: calc(clamp(3rem, 9vw, 5.2rem) * var(--scale));
+  --text-wordmark-docked: calc(2.7rem * var(--scale));
+
+  --pixel-1: 11px;
+  --pixel-2: 16.5px;
+
+  --banner-height: 7.5rem;
+  --sequin-size: 11px; /* generated sequins: smaller = finer fabric */
+  --sidebar-width: 14rem;
+  --column-width: 41rem;
+}
+
 /* ---------- Themes ---------------------------------------------------- */
 
 :root,
@@ -81,15 +108,17 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 400 1rem/1.7 "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font: 400 var(--text-body)/1.7 "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   font-feature-settings: "ss01", "cv11";
   transition: background-color 0.9s ease, color 0.9s ease;
 }
 
+/* Obnoxious: the whole page is sequins (a generated tile, see site.js). */
 [data-theme="obnoxious"] body {
-  background:
-    linear-gradient(rgb(26 11 22 / 0.82), rgb(26 11 22 / 0.92)),
-    url("/images/sequins.webp") 0 0 / auto 240px repeat fixed;
+  background-color: var(--bg);
+  background-image: linear-gradient(rgb(26 11 22 / 0.25), rgb(26 11 22 / 0.25)), var(--sequin-tile, none);
+  background-size: auto, var(--sequin-tile-size, auto);
+  background-attachment: fixed;
 }
 
 a {
@@ -190,55 +219,37 @@ pre {
   paint-order: stroke fill;
 }
 
-/* ---------- Hero (home only) ------------------------------------------ */
+/* ---------- Hero (home only) ------------------------------------------
+   A thin strip of generated sequins (js/sequins.js). The wordmark hangs off
+   its bottom edge like a sewn-on patch. */
 
 .hero {
   position: relative;
-  display: grid;
-  place-items: center;
-  align-content: center;
-  gap: 0.5rem;
-  min-height: 12.5rem;
-  padding: 1.75rem 1rem 1.5rem;
-  overflow: hidden;
-  isolation: isolate;
-  text-align: center;
+  z-index: 6;
+  height: var(--banner-height);
 }
 
 .sequins {
   position: absolute;
   inset: 0;
-  z-index: -1;
-  background: url("/images/sequins.webp") 0 0 / auto 100% repeat-x;
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #0a0006;
 }
-.sequins::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--veil);
-  transition: opacity 0.9s ease;
-}
-.sequins::after {
-  /* the light sweep */
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    105deg,
-    transparent 38%,
-    rgb(255 255 255 / 0) 42%,
-    rgb(255 236 248 / 0.65) 50%,
-    rgb(255 255 255 / 0) 58%,
-    transparent 62%
-  );
-  background-size: 300% 100%;
-  background-position: 120% 0;
-  mix-blend-mode: overlay;
-  pointer-events: none;
+
+.hero__inner {
+  position: relative;
+  max-width: 78rem;
+  height: 100%;
+  margin: 0 auto;
 }
 
 .hero__mark {
-  font-size: clamp(3.4rem, 11vw, 6.4rem);
+  position: absolute;
+  left: 1.25rem;
+  bottom: calc(var(--text-wordmark) * -0.5);
+  font-size: var(--text-wordmark);
   text-decoration: none;
   color: inherit;
 }
@@ -246,13 +257,28 @@ pre {
   background: none;
 }
 
+/* the little sewn-in label */
 .hero__sub {
+  position: absolute;
+  right: 1.25rem;
+  bottom: 0.75rem;
   margin: 0;
-  font-size: 11px;
+  font-size: var(--pixel-1);
   letter-spacing: 0.08em;
   color: #fff8fc;
-  background: rgb(26 11 22 / 0.65);
-  padding: 0.35rem 0.7rem;
+  background: rgb(10 0 6 / 0.8);
+  padding: 0.3rem 0.6rem;
+}
+
+/* Room for the hanging patch. */
+.is-home .content {
+  padding-top: calc(var(--text-wordmark) * 0.75 + 1.5rem);
+}
+
+@media (max-width: 899.98px) {
+  .hero__sub {
+    display: none;
+  }
 }
 
 /* ---------- Shell: dock + content ------------------------------------- */
@@ -270,7 +296,7 @@ pre {
 
 .dock__mark {
   display: inline-block;
-  font-size: 2.7rem;
+  font-size: var(--text-wordmark-docked);
   text-decoration: none;
   transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3);
 }
@@ -313,18 +339,11 @@ pre {
   padding: 0.3rem 0.5rem;
   color: var(--ink);
   text-decoration: none;
-  font-size: 16.5px;
+  font-size: var(--pixel-2);
   line-height: 1.3;
 }
 .nav a[aria-current="page"] {
   color: var(--accent);
-}
-.nav a[aria-current="page"]::before {
-  content: "▸ ";
-}
-.nav a:hover {
-  background: var(--pop);
-  color: var(--pop-ink);
 }
 
 .theme-toggle {
@@ -384,7 +403,7 @@ pre {
 @media (min-width: 900px) {
   .shell {
     display: grid;
-    grid-template-columns: 14rem minmax(0, 1fr);
+    grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
     gap: 2.5rem;
     padding: 0 1.5rem;
   }
@@ -406,8 +425,11 @@ pre {
     margin-left: -0.5rem;
   }
   .content {
-    max-width: 41rem;
+    max-width: var(--column-width);
     padding: 2.75rem 0 5rem;
+  }
+  .is-home .dock {
+    padding-top: calc(var(--text-wordmark) * 0.75 + 1.5rem);
   }
 }
 
@@ -425,7 +447,7 @@ pre {
     transition: background-color 0.9s ease;
   }
   .dock__mark {
-    font-size: 2rem;
+    font-size: calc(var(--text-wordmark-docked) * 0.75);
   }
   .menu-button {
     display: block;
@@ -455,7 +477,7 @@ pre {
 
 .page-title {
   margin: 0 0 0.75rem;
-  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-size: var(--text-h1);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.025em;
@@ -464,12 +486,12 @@ pre {
 .lede {
   margin: 0 0 2rem;
   color: var(--ink-soft);
-  font-size: 1rem;
+  font-size: var(--text-lede);
 }
 
 .eyebrow {
   margin: 0 0 0.5rem;
-  font-size: 11px;
+  font-size: var(--pixel-1);
   letter-spacing: 0.06em;
   color: var(--ink-soft);
 }
@@ -478,7 +500,7 @@ pre {
   display: flex;
   flex-wrap: wrap;
   gap: 0.35rem 1rem;
-  font-size: 11px;
+  font-size: var(--pixel-1);
   line-height: 2;
   color: var(--ink-soft);
 }
@@ -501,7 +523,7 @@ pre {
   padding: 0.2rem 0.6rem;
   border: 1px solid var(--line);
   color: var(--ink);
-  font-size: 11px;
+  font-size: var(--pixel-1);
   text-decoration: none;
 }
 .chip__count {
@@ -511,7 +533,7 @@ pre {
   color: inherit;
 }
 .tag-chips--big .chip {
-  font-size: 16.5px;
+  font-size: var(--pixel-2);
 }
 
 .post-list {
@@ -524,15 +546,12 @@ pre {
   border-top: 1px solid var(--line);
 }
 .post-item__title {
-  font-size: 1.15rem;
+  font-size: var(--text-h3);
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.015em;
   color: var(--ink);
   text-decoration: none;
-}
-.post-item__title:hover {
-  color: var(--pop-ink);
 }
 .post-item__summary {
   margin: 0.4rem 0 0;
@@ -541,7 +560,7 @@ pre {
 
 .draft-flag,
 .draft-banner {
-  font-size: 11px;
+  font-size: var(--pixel-1);
   background: var(--pop);
   color: var(--pop-ink);
   padding: 0.1rem 0.45rem;
@@ -578,7 +597,7 @@ pre {
 .sighting__title {
   margin: 0;
   font-weight: 650;
-  font-size: 1rem;
+  font-size: var(--text-body);
 }
 
 .not-found {
@@ -598,7 +617,7 @@ pre {
 }
 .post__title {
   margin: 0 0 0.6rem;
-  font-size: clamp(1.7rem, 4.4vw, 2.4rem);
+  font-size: var(--text-title);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.03em;
@@ -610,7 +629,7 @@ pre {
   padding-top: 1.25rem;
   border-top: 1px solid var(--line);
   font-family: "Departure Mono", ui-monospace, monospace;
-  font-size: 11px;
+  font-size: var(--pixel-1);
 }
 
 .prose > :first-child {
@@ -623,11 +642,11 @@ pre {
   letter-spacing: -0.02em;
 }
 .prose h2 {
-  font-size: 1.3rem;
+  font-size: var(--text-h2);
   font-weight: 800;
 }
 .prose h3 {
-  font-size: 1.1rem;
+  font-size: var(--text-h3);
   font-weight: 700;
 }
 .prose p,
@@ -678,7 +697,7 @@ pre {
   border: 1px solid var(--line);
 }
 .prose pre {
-  font-size: 16.5px;
+  font-size: var(--pixel-2);
   line-height: 1.5;
   padding: 1rem 1.15rem;
   overflow-x: auto;
@@ -706,7 +725,7 @@ pre {
 }
 .markdown-alert-title {
   font-family: "Departure Mono", ui-monospace, monospace;
-  font-size: 11px;
+  font-size: var(--pixel-1);
   text-transform: lowercase;
   color: var(--accent);
   margin-bottom: 0.25rem;
@@ -780,7 +799,7 @@ pre {
   border-top: 1px solid var(--line);
   padding: 1.75rem 1.25rem 2.5rem;
   text-align: center;
-  font-size: 11px;
+  font-size: var(--pixel-1);
   color: var(--ink-soft);
 }
 .footer__links {
@@ -801,14 +820,6 @@ pre {
 
 /* ---------- Motion ---------------------------------------------------- */
 
-@keyframes sweep {
-  from {
-    background-position: 120% 0;
-  }
-  to {
-    background-position: -20% 0;
-  }
-}
 @keyframes sweep-fill {
   from {
     background-position: 120% 0, 0 0;
@@ -817,36 +828,19 @@ pre {
     background-position: -20% 0, 0 0;
   }
 }
-@keyframes glint {
-  0%,
-  100% {
-    filter: saturate(1) brightness(1);
-  }
-  50% {
-    filter: saturate(1.35) brightness(1.18);
-  }
-}
 @keyframes blink {
   50% {
     opacity: 0;
   }
 }
 
-/* One sweep: the random docked shimmer (site.js toggles .is-sweeping). */
-.is-sweeping .sequins::after {
-  animation: sweep 1.8s ease-in-out;
-}
+/* One sweep: the random docked shimmer (site.js toggles .is-sweeping and
+   ripples the banner canvas at the same moment). */
 .is-sweeping .wordmark--sequin-fill .wordmark__text {
   animation: sweep-fill 1.8s ease-in-out;
 }
 
 /* Obnoxious: never calm down. */
-[data-theme="obnoxious"] .sequins {
-  animation: glint 2.4s ease-in-out infinite;
-}
-[data-theme="obnoxious"] .sequins::after {
-  animation: sweep 2.4s ease-in-out infinite;
-}
 [data-theme="obnoxious"] .wordmark--sequin-fill .wordmark__text {
   animation: sweep-fill 2.4s ease-in-out infinite;
 }
@@ -859,22 +853,22 @@ pre {
 [data-theme="obnoxious"] .moai {
   animation: blink 1.1s steps(1) infinite;
 }
-[data-theme="obnoxious"] .content {
-  background: var(--surface);
-  box-shadow: 0 0 0 1px var(--line);
-}
-@media (min-width: 900px) {
-  [data-theme="obnoxious"] .content {
-    padding: 2.75rem 2.25rem 5rem;
-  }
-}
-[data-theme="obnoxious"] .dock {
-  background: transparent;
+
+/* Readable islands on the sequins. No borders, no padding changes, so
+   nothing moves when the theme switches: the sequins just fade to dark
+   as they reach the content. */
+[data-theme="obnoxious"] .content,
+[data-theme="obnoxious"] .dock__menu,
+[data-theme="obnoxious"] .footer {
+  background: var(--bg);
+  box-shadow: 0 0 2.5rem 1.75rem var(--bg);
 }
 @media (max-width: 899.98px) {
-  [data-theme="obnoxious"] .dock,
-  [data-theme="obnoxious"] .dock__menu {
+  [data-theme="obnoxious"] .dock {
     background: var(--bg);
+  }
+  [data-theme="obnoxious"] .dock__menu {
+    box-shadow: none;
   }
 }
 
@@ -905,20 +899,20 @@ pre {
   position: relative;
   margin: 0 0 2.75rem;
   color: var(--ink-soft);
-  font-size: 0.95rem;
+  font-size: var(--text-small);
 }
 .manifesto__body > ol:first-of-type > li::before {
   content: counter(tenet, decimal-leading-zero);
   display: block;
   font-family: "Departure Mono", ui-monospace, monospace;
-  font-size: 22px;
+  font-size: calc(var(--pixel-1) * 2);
   color: var(--accent);
   margin-bottom: 0.35rem;
 }
 .manifesto__body > ol:first-of-type > li > strong {
   display: block;
   color: var(--ink);
-  font-size: clamp(1.5rem, 3.7vw, 2.5rem);
+  font-size: var(--text-tenet);
   font-weight: 850;
   line-height: 1.05;
   letter-spacing: -0.035em;
@@ -938,7 +932,7 @@ pre {
 .manifesto__body h2 {
   font-family: "Departure Mono", ui-monospace, monospace;
   font-weight: 400;
-  font-size: 16.5px;
+  font-size: var(--pixel-2);
   letter-spacing: 0.04em;
   color: var(--accent);
   margin-top: 3rem;
@@ -948,4 +942,88 @@ pre {
 .manifesto__body h2::before {
   content: "// ";
   color: var(--ink-soft);
+}
+
+/* ---------- Hand-drawn chrome (extra/doodles/chrome/) -----------------
+   Your reMarkable scribbles, used as masks so they take the theme color. */
+
+.nav a[aria-current="page"]::before {
+  content: "";
+  display: inline-block;
+  width: 1.5em;
+  height: 0.75em;
+  margin-right: 0.35em;
+  vertical-align: 0.05em;
+  background: currentColor;
+  -webkit-mask: url("/doodles/chrome/arrow.svg") center / contain no-repeat;
+  mask: url("/doodles/chrome/arrow.svg") center / contain no-repeat;
+}
+
+.page-title,
+.post__title {
+  position: relative;
+  display: inline-block;
+  padding-bottom: 0.2em;
+}
+.page-title::after,
+.post__title::after {
+  content: "";
+  position: absolute;
+  left: -0.1em;
+  right: 30%;
+  bottom: -0.05em;
+  height: 0.28em;
+  background: var(--accent);
+  -webkit-mask: url("/doodles/chrome/underline.svg") center / 100% 100% no-repeat;
+  mask: url("/doodles/chrome/underline.svg") center / 100% 100% no-repeat;
+}
+
+.post-item__title,
+.nav a {
+  position: relative;
+}
+.post-item__title:hover,
+.nav a:hover {
+  background: none;
+  color: var(--ink);
+}
+.post-item__title::after,
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -0.15em;
+  height: 0.35em;
+  background: var(--accent);
+  -webkit-mask: url("/doodles/chrome/underline.svg") left center / 100% 100% no-repeat;
+  mask: url("/doodles/chrome/underline.svg") left center / 100% 100% no-repeat;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 0.35s cubic-bezier(0.6, 0.1, 0.3, 1);
+}
+.nav a::after {
+  left: 0.5rem;
+  right: 0.5rem;
+  bottom: 0;
+}
+.post-item__title:hover::after,
+.nav a:hover::after {
+  clip-path: inset(0 0 0 0);
+}
+
+.theme-toggle button {
+  position: relative;
+}
+.theme-toggle button[aria-pressed="true"] {
+  border-color: transparent;
+  box-shadow: none;
+}
+.theme-toggle button[aria-pressed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: -0.3rem;
+  background: var(--accent);
+  -webkit-mask: url("/doodles/chrome/circle.svg") center / contain no-repeat;
+  mask: url("/doodles/chrome/circle.svg") center / contain no-repeat;
+  pointer-events: none;
 }

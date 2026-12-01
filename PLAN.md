@@ -86,3 +86,12 @@ GoatCounter (free, no cookies). Code to be filled in once the account exists.
 - ~~Exact markdown syntax for placing doodles.~~ Done: see above.
 - Whether reMarkable SVG export keeps stroke paths (needed for draw-on).
 - Shimmer look: tune by eye.
+
+## Revisions (2026-12-02)
+
+- **Sequins are generated** on a canvas (`extra/js/sequins.js`) instead of an image: small flat discs, ripples that light individual sequins, three missing ones (always the same). Reference look: "Shimmering Magenta Sequin Animation.gif".
+- **Banner is a thin strip**; the wordmark hangs off its bottom edge like a sewn-on patch. Type is ~20% smaller; no wobble.
+- **Wordmark will be hand-lettered** on the reMarkable (a font felt forced). Cookie stays as the stand-in.
+- **Plain CSS stays**, with size knobs at the top of the stylesheet. No Tailwind.
+- **Hand-drawn chrome** (arrow, underline, circle) from `extra/doodles/chrome/` replaces the ▸ markers and plain rings.
+- **Obnoxious no longer shifts layout**: no borders or padding changes; the sequins fade to dark around the content instead.
