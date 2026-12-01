@@ -71,7 +71,8 @@ Fallback: upscale a frame of the original `sequin_shimmer.gif`.
 
 ## Doodles (reMarkable)
 
-- SVG exports live in `_posts/doodles/` (served at `/doodles/`).
+- SVG exports live in `extra/doodles/` (served at `/doodles/`). Not `_posts/`: Tableau tries to parse every file in there as a post.
+- Syntax, on its own line: `{% doodle file.svg margin "caption" %}`.
 - Placements: `margin` (sidenote beside a paragraph; floats inline on mobile), `inline` (small float), `wide` (full width + optional Cookie caption).
 - Each doodle sits on a **white paper card**, exactly as drawn, with no recoloring.
 - If the SVG has stroke paths, they draw themselves in once when scrolled into view (off for reduced motion).
@@ -82,6 +83,6 @@ GoatCounter (free, no cookies). Code to be filled in once the account exists.
 
 ## Open items (resolve during build)
 
-- Exact markdown syntax for placing doodles.
+- ~~Exact markdown syntax for placing doodles.~~ Done: see above.
 - Whether reMarkable SVG export keeps stroke paths (needed for draw-on).
 - Shimmer look: tune by eye.

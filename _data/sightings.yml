@@ -1,0 +1,12 @@
+# Anywhere you've shown up. Newest first is automatic.
+# kind: talk | podcast | post | interview | meetup | video
+# links: any label -> url (video, slides, audio, post, ...)
+#
+# - title: "The Talk Title"
+#   where: "ElixirConf 2025"
+#   date: 2025-08-28
+#   kind: talk
+#   links:
+#     video: https://youtube.com/...
+#     slides: https://speakerdeck.com/...
+[]
