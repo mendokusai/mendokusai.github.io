@@ -80,7 +80,7 @@ defmodule Site.Components do
     <span class={"wordmark #{@class}"}>
       <span class="wordmark__text" data-text="mendokusai!">mendokusai!</span>
       <svg class="wordmark__tail" viewBox="0 0 400 60" aria-hidden="true" preserveAspectRatio="none">
-        <path d="M398 0 C 320 46, 170 64, 2 58 C 160 44, 300 26, 398 0 Z" />
+        <path d="M398 2 C 330 40, 190 62, 4 56 C 170 46, 300 30, 398 2 Z" />
       </svg>
     </span>
     """

@@ -81,7 +81,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 400 1.0625rem/1.7 "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  font: 400 1rem/1.7 "Inter", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
   font-feature-settings: "ss01", "cv11";
   transition: background-color 0.9s ease, color 0.9s ease;
 }
@@ -174,16 +174,18 @@ pre {
 .wordmark__tail {
   position: absolute;
   left: 18%;
-  bottom: 0.1em;
+  bottom: 0.06em;
   width: 82%;
-  height: 0.4em;
+  height: 0.42em;
   overflow: visible;
   transform: rotate(-6deg);
+  filter: drop-shadow(0.035em 0.05em 0 var(--stroke));
 }
 .wordmark__tail path {
   fill: #fff8fc;
   stroke: var(--stroke);
-  stroke-width: 4px;
+  stroke-width: 9px;
+  stroke-linejoin: round;
   vector-effect: non-scaling-stroke;
   paint-order: stroke fill;
 }
@@ -196,8 +198,8 @@ pre {
   place-items: center;
   align-content: center;
   gap: 0.5rem;
-  min-height: clamp(18rem, 52vh, 30rem);
-  padding: 3rem 1rem 2.5rem;
+  min-height: 12.5rem;
+  padding: 1.75rem 1rem 1.5rem;
   overflow: hidden;
   isolation: isolate;
   text-align: center;
@@ -236,7 +238,7 @@ pre {
 }
 
 .hero__mark {
-  font-size: clamp(4.5rem, 15vw, 11rem);
+  font-size: clamp(3.4rem, 11vw, 6.4rem);
   text-decoration: none;
   color: inherit;
 }
@@ -268,7 +270,7 @@ pre {
 
 .dock__mark {
   display: inline-block;
-  font-size: 3.4rem;
+  font-size: 2.7rem;
   text-decoration: none;
   transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3);
 }
@@ -297,6 +299,9 @@ pre {
 }
 .wordmark--sequin-fill .wordmark__tail path {
   fill: var(--accent);
+}
+.wordmark--dock .wordmark__tail path {
+  stroke-width: 3.5px;
 }
 
 .nav {
@@ -450,7 +455,7 @@ pre {
 
 .page-title {
   margin: 0 0 0.75rem;
-  font-size: clamp(2rem, 5vw, 2.75rem);
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.025em;
@@ -459,7 +464,7 @@ pre {
 .lede {
   margin: 0 0 2rem;
   color: var(--ink-soft);
-  font-size: 1.125rem;
+  font-size: 1rem;
 }
 
 .eyebrow {
@@ -519,7 +524,7 @@ pre {
   border-top: 1px solid var(--line);
 }
 .post-item__title {
-  font-size: 1.4rem;
+  font-size: 1.15rem;
   font-weight: 700;
   line-height: 1.25;
   letter-spacing: -0.015em;
@@ -573,7 +578,7 @@ pre {
 .sighting__title {
   margin: 0;
   font-weight: 650;
-  font-size: 1.15rem;
+  font-size: 1rem;
 }
 
 .not-found {
@@ -593,7 +598,7 @@ pre {
 }
 .post__title {
   margin: 0 0 0.6rem;
-  font-size: clamp(2.1rem, 5.5vw, 3rem);
+  font-size: clamp(1.7rem, 4.4vw, 2.4rem);
   font-weight: 800;
   line-height: 1.08;
   letter-spacing: -0.03em;
@@ -618,11 +623,11 @@ pre {
   letter-spacing: -0.02em;
 }
 .prose h2 {
-  font-size: 1.6rem;
+  font-size: 1.3rem;
   font-weight: 800;
 }
 .prose h3 {
-  font-size: 1.25rem;
+  font-size: 1.1rem;
   font-weight: 700;
 }
 .prose p,
@@ -826,15 +831,6 @@ pre {
     opacity: 0;
   }
 }
-@keyframes wobble {
-  0%,
-  100% {
-    transform: rotate(-6deg);
-  }
-  50% {
-    transform: rotate(-3deg) scale(1.03);
-  }
-}
 
 /* One sweep: the random docked shimmer (site.js toggles .is-sweeping). */
 .is-sweeping .sequins::after {
@@ -853,9 +849,6 @@ pre {
 }
 [data-theme="obnoxious"] .wordmark--sequin-fill .wordmark__text {
   animation: sweep-fill 2.4s ease-in-out infinite;
-}
-[data-theme="obnoxious"] .wordmark--hero .wordmark__text {
-  animation: wobble 2.4s ease-in-out infinite;
 }
 [data-theme="obnoxious"] .page-title,
 [data-theme="obnoxious"] .post__title {
@@ -912,7 +905,7 @@ pre {
   position: relative;
   margin: 0 0 2.75rem;
   color: var(--ink-soft);
-  font-size: 1.05rem;
+  font-size: 0.95rem;
 }
 .manifesto__body > ol:first-of-type > li::before {
   content: counter(tenet, decimal-leading-zero);
@@ -925,7 +918,7 @@ pre {
 .manifesto__body > ol:first-of-type > li > strong {
   display: block;
   color: var(--ink);
-  font-size: clamp(1.9rem, 4.6vw, 3.1rem);
+  font-size: clamp(1.5rem, 3.7vw, 2.5rem);
   font-weight: 850;
   line-height: 1.05;
   letter-spacing: -0.035em;
