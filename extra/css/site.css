@@ -83,7 +83,7 @@
   --paper-hi: #ebdb9a;
   --paper-lo: #d6c277;
   --paper-ink: #2c2a22;
-  --paper-label: #7a6420;
+  --paper-label: #5c4a12;
   --paper-shadow: rgb(10 10 16 / 0.5);
   --paper-contact: rgb(10 10 16 / 0.35);
   color-scheme: dark;
@@ -116,7 +116,7 @@
   --paper-hi: #fdf3c6;
   --paper-lo: #f4e39a;
   --paper-ink: #3a3424;
-  --paper-label: #8a6d1a;
+  --paper-label: #6e5410;
   --paper-shadow: rgb(70 50 90 / 0.2);
   --paper-contact: rgb(70 50 90 / 0.18);
   color-scheme: light;
@@ -137,7 +137,7 @@
   --kanji: #ffc916;
   --kanji-stroke: #1a0b16;
   --kanji-shadow: #1a0b16;
-  --hero-ink: #fff8fc;
+  --hero-ink: #1a0b16; /* footer text on magenta: white only reaches 3.4:1 */
 
   --brush-ink: #ff1f9e;
   --hl: #ffc916;
@@ -149,7 +149,7 @@
   --paper-hi: #ffd23a;
   --paper-lo: #f7bd0d;
   --paper-ink: #2b2210;
-  --paper-label: #8a5a00;
+  --paper-label: #6b4400;
   --paper-shadow: rgb(0 0 0 / 0.55);
   --paper-contact: rgb(0 0 0 / 0.3);
   color-scheme: dark;
@@ -856,14 +856,6 @@ pre {
   rotate: 3deg;
   background: var(--paper-shadow);
   filter: blur(9px);
-}
-.markdown-alert-warning,
-.markdown-alert-caution {
-  --paper: #ffb3d6;
-  --paper-hi: #ffc6e0;
-  --paper-lo: #f7a0c8;
-  --paper-ink: #3a1028;
-  --paper-label: #9c1c5c;
 }
 .markdown-alert a {
   color: inherit;

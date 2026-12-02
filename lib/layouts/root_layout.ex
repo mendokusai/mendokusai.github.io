@@ -69,6 +69,8 @@ defmodule Site.RootLayout do
 
         <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
         <link rel="preload" href="/fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin />
+        <%!-- The banner is masked by this; preload so it doesn't paint late. --%>
+        <link :if={@home?} rel="preload" href="/images/brush/brush.png" as="image" />
         <link rel="stylesheet" href="/css/site.css" />
         <script>
           <%= Phoenix.HTML.raw(@boot_script) %>
