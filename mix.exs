@@ -38,7 +38,14 @@ defmodule Site.MixProject do
       {:lumis_wasm_json, "~> 0.26"},
       {:lumis_wasm_yaml, "~> 0.26"},
       {:lumis_wasm_sql, "~> 0.26"},
-      {:lumis_wasm_diff, "~> 0.26"}
+      {:lumis_wasm_diff, "~> 0.26"},
+      {:lumis_wasm_ruby, "~> 0.26"},
+      {:lumis_wasm_go, "~> 0.26"},
+      {:lumis_wasm_rust, "~> 0.26"},
+      {:lumis_wasm_python, "~> 0.26"},
+      {:lumis_wasm_toml, "~> 0.26"},
+      {:lumis_wasm_markdown, "~> 0.26"},
+      {:lumis_wasm_dockerfile, "~> 0.26"}
     ]
   end
 

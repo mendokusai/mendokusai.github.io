@@ -77,12 +77,7 @@ defmodule Site.Components do
 
   def wordmark(assigns) do
     ~H"""
-    <span class={"wordmark #{@class}"}>
-      <span class="wordmark__text" data-text="mendokusai!">mendokusai!</span>
-      <svg class="wordmark__tail" viewBox="0 0 400 60" aria-hidden="true" preserveAspectRatio="none">
-        <path d="M398 2 C 330 40, 190 62, 4 56 C 170 46, 300 30, 398 2 Z" />
-      </svg>
-    </span>
+    <span class={"wordmark #{@class}"}>mendokusai!</span>
     """
   end
 

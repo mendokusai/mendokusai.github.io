@@ -95,3 +95,20 @@ GoatCounter (free, no cookies). Code to be filled in once the account exists.
 - **Plain CSS stays**, with size knobs at the top of the stylesheet. No Tailwind.
 - **Hand-drawn chrome** (arrow, underline, circle) from `extra/doodles/chrome/` replaces the ▸ markers and plain rings.
 - **Obnoxious no longer shifts layout**: no borders or padding changes; the sequins fade to dark around the content instead.
+
+## Revisions (2026-12-02, later): brush and kanji
+
+These replace the sequin, hanging-patch and hand-lettering revisions above.
+
+- **Banner:** three layers. Hard magenta, a giant cropped 面倒くさい in yellow (`#ffc916`) with a fat dark outline (Dela Gothic One), and a dry-brush bottom edge. No romaji in the banner; the sidebar wordmark is the only one.
+- **Wordmark:** "mendokusai!" in Dela Gothic, pink gradient fill with the occasional highlight sweep (constant in obnoxious).
+- **Sequins: parked.** Removed from the site (the canvas generator and image are in git history). Decision deferred.
+- **Brush language** (`tools/brushes/`): calligraphy strokes with bristle texture, rendered to PNG masks so they take each theme's colour.
+  - The vertical rule beside the sidebar: a deliberate dab, then the brush dragged down the page.
+  - Horizontal strokes always run left to right with a slanted landing: the page-title swipe, the current nav item (yellow highlighter).
+  - Code blocks are framed in stroke order: left side (its own stroke, lifts off early), then top → shoulder → right side → a hook pulled up and in, then the bottom.
+  - The footer is the banner's edge, flipped.
+- **Notes are post-its:** MDEx alerts render as tilted paper with a curled corner, muted per theme. Warnings and cautions are pink paper.
+- **Colour roles:** pink is for brush strokes; yellow is for links, the current page and paper. Obnoxious background is plum (`#3a0f2c`).
+- **Hand-drawn chrome (arrow, underline, circle) dropped**: the brush strokes do that job.
+- **Syntax highlighting** covers Elixir, Erlang, HEEx, Ruby, Go, Rust, Python, JS/TS, HTML, CSS, Bash, SQL, JSON, YAML, TOML, Markdown, Dockerfile and diff.

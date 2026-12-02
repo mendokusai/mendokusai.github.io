@@ -10,8 +10,9 @@
   font-display: swap;
 }
 @font-face {
-  font-family: "Cookie";
-  src: url("/fonts/cookie.woff2") format("woff2");
+  /* Subset to just 面倒くさい + the romaji. Regenerate with text= if you add glyphs (see README). */
+  font-family: "Dela Gothic One";
+  src: url("/fonts/dela-gothic-one.woff2") format("woff2");
   font-display: swap;
 }
 @font-face {
@@ -19,6 +20,7 @@
   src: url("/fonts/departure-mono.woff2") format("woff2");
   font-display: swap;
 }
+
 
 /* ---------- Knobs ------------------------------------------------------
    Tweak sizes here. --scale nudges every non-pixel size at once
@@ -35,19 +37,23 @@
   --text-h1: calc(clamp(1.6rem, 4vw, 2.2rem) * var(--scale));
   --text-title: calc(clamp(1.7rem, 4.4vw, 2.4rem) * var(--scale));
   --text-tenet: calc(clamp(1.5rem, 3.7vw, 2.5rem) * var(--scale));
-  --text-wordmark: calc(clamp(3rem, 9vw, 5.2rem) * var(--scale));
-  --text-wordmark-docked: calc(2.7rem * var(--scale));
+  --text-kanji: 15rem;      /* the banner kanji: meant to be cropped */
+  --text-wordmark: calc(1.85rem * var(--scale));
 
   --pixel-1: 11px;
   --pixel-2: 16.5px;
 
-  --banner-height: 7.5rem;
-  --sequin-size: 11px; /* generated sequins: smaller = finer fabric */
-  --sidebar-width: 14rem;
+  --hero-height: 10.5rem;   /* the solid magenta, not counting the brush edge */
+  --brush-edge: 4rem;       /* how deep the banner's dry-brush edge is */
+  --sidebar-width: 15rem;
+  --gutter: 4.5rem;         /* between sidebar and column; the rule sits in the middle */
   --column-width: 41rem;
+  --rule-width: 36px;       /* the vertical brush rule */
 }
 
-/* ---------- Themes ---------------------------------------------------- */
+/* ---------- Themes ----------------------------------------------------
+   --brush-ink: the strokes (rule, title swipe, code frames).
+   --hl: the yellow highlighter (links, current page). --paper-*: post-it notes. */
 
 :root,
 [data-theme="dark"] {
@@ -59,8 +65,27 @@
   --pop: #f1fa8c;
   --pop-ink: #282a36;
   --line: #44475a;
-  --stroke: #1c1d26; /* wordmark outline */
-  --veil: linear-gradient(180deg, rgb(40 42 54 / 0.25), rgb(40 42 54 / 0.7));
+  --stroke: #0d0e13; /* wordmark outline */
+
+  --hero-bg: #21222c;
+  --kanji: #2f3140;
+  --kanji-stroke: #1a1b23;
+  --kanji-shadow: transparent;
+  --hero-ink: var(--ink-soft);
+
+  --brush-ink: #6272a4;
+  --hl: #f1fa8c;
+  --hl-ink: #282a36;
+  --link: #f1fa8c;
+  --code-bg: rgb(0 0 0 / 0.18);
+
+  --paper: #e3d189;
+  --paper-hi: #ebdb9a;
+  --paper-lo: #d6c277;
+  --paper-ink: #2c2a22;
+  --paper-label: #7a6420;
+  --paper-shadow: rgb(10 10 16 / 0.5);
+  --paper-contact: rgb(10 10 16 / 0.35);
   color-scheme: dark;
 }
 
@@ -74,21 +99,59 @@
   --pop-ink: #282a36;
   --line: #ddd5ea;
   --stroke: #282a36;
-  --veil: linear-gradient(180deg, rgb(247 245 251 / 0.05), rgb(247 245 251 / 0.35));
+
+  --hero-bg: #efe8f6;
+  --kanji: #e2d6ef;
+  --kanji-stroke: #d3c3e6;
+  --kanji-shadow: transparent;
+  --hero-ink: var(--ink-soft);
+
+  --brush-ink: #cbb9e0;
+  --hl: #ffe27a;
+  --hl-ink: #282a36;
+  --link: #282a36; /* yellow text won't read on white; links get a highlighter band instead */
+  --code-bg: rgb(40 42 54 / 0.05);
+
+  --paper: #fbeeb0;
+  --paper-hi: #fdf3c6;
+  --paper-lo: #f4e39a;
+  --paper-ink: #3a3424;
+  --paper-label: #8a6d1a;
+  --paper-shadow: rgb(70 50 90 / 0.2);
+  --paper-contact: rgb(70 50 90 / 0.18);
   color-scheme: light;
 }
 
 [data-theme="obnoxious"] {
-  --bg: #1a0b16;
-  --surface: rgb(26 11 22 / 0.9);
+  --bg: #3a0f2c; /* plum */
+  --surface: #2e0a23;
   --ink: #fff4fb;
   --ink-soft: #ffc2e5;
   --accent: #ff79c6;
-  --pop: #f1fa8c;
-  --pop-ink: #1a0b16;
-  --line: #ff79c6;
-  --stroke: #1a0b16;
-  --veil: none;
+  --pop: #ffc916;
+  --pop-ink: #2b2210;
+  --line: #6b1d52;
+  --stroke: #0d0509;
+
+  --hero-bg: #ff1f9e;
+  --kanji: #ffc916;
+  --kanji-stroke: #1a0b16;
+  --kanji-shadow: #1a0b16;
+  --hero-ink: #fff8fc;
+
+  --brush-ink: #ff1f9e;
+  --hl: #ffc916;
+  --hl-ink: #2b2210;
+  --link: #ffc916;
+  --code-bg: rgb(0 0 0 / 0.18);
+
+  --paper: #ffc916;
+  --paper-hi: #ffd23a;
+  --paper-lo: #f7bd0d;
+  --paper-ink: #2b2210;
+  --paper-label: #8a5a00;
+  --paper-shadow: rgb(0 0 0 / 0.55);
+  --paper-contact: rgb(0 0 0 / 0.3);
   color-scheme: dark;
 }
 
@@ -113,22 +176,21 @@ body {
   transition: background-color 0.9s ease, color 0.9s ease;
 }
 
-/* Obnoxious: the whole page is sequins (a generated tile, see site.js). */
-[data-theme="obnoxious"] body {
-  background-color: var(--bg);
-  background-image: linear-gradient(rgb(26 11 22 / 0.25), rgb(26 11 22 / 0.25)), var(--sequin-tile, none);
-  background-size: auto, var(--sequin-tile-size, auto);
-  background-attachment: fixed;
-}
-
+/* Links are yellow, not pink. Pink is for brush strokes. */
 a {
-  color: var(--accent);
-  text-decoration-thickness: 1px;
+  color: var(--link);
+  text-decoration-color: var(--hl);
+  text-decoration-thickness: 2px;
   text-underline-offset: 0.2em;
 }
-a:hover {
-  background: var(--pop);
-  color: var(--pop-ink);
+[data-theme="light"] :is(.prose, .lede, .empty, .sighting) a {
+  text-decoration: none;
+  background: linear-gradient(transparent 58%, var(--hl) 58% 92%, transparent 92%);
+}
+a:hover,
+[data-theme="light"] :is(.prose, .lede, .empty, .sighting) a:hover {
+  background: var(--hl);
+  color: var(--hl-ink);
   text-decoration: none;
 }
 
@@ -178,106 +240,90 @@ pre {
   font-family: "Departure Mono", ui-monospace, "SF Mono", Menlo, monospace;
 }
 
-/* ---------- Wordmark (baseball script) -------------------------------- */
+
+/* ---------- Wordmark ---------------------------------------------------
+   Romaji in Dela Gothic, filled with a pink gradient that a highlight sweeps
+   across now and then (site.js adds .is-sweeping). */
 
 .wordmark {
-  position: relative;
   display: inline-block;
-  font-family: "Cookie", "Brush Script MT", cursive;
-  font-weight: 400;
-  line-height: 1;
-  padding: 0 0.12em 0.3em 0.05em;
+  font: 400 1em / 1 "Dela Gothic One", "Arial Black", sans-serif; /* sized by its container */
+  letter-spacing: 0.01em;
+  transform: rotate(-4deg);
+  color: transparent;
+  -webkit-text-stroke: 0.04em #fff8fc;
+  background:
+    linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.95) 50%, transparent 60%) 120% 0 / 300% 100% no-repeat,
+    linear-gradient(180deg, #ff79c6, #ff1f9e 60%, #c0107a);
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0.04em 0.06em 0 var(--stroke));
 }
-
-.wordmark__text {
-  position: relative;
-  z-index: 1;
-  display: inline-block;
-  color: #fff8fc;
-  -webkit-text-stroke: 0.09em var(--stroke);
-  paint-order: stroke fill;
-  text-shadow: 0.035em 0.05em 0 var(--stroke);
-  transform: rotate(-6deg);
-}
-
-.wordmark__tail {
-  position: absolute;
-  left: 18%;
-  bottom: 0.06em;
-  width: 82%;
-  height: 0.42em;
-  overflow: visible;
-  transform: rotate(-6deg);
-  filter: drop-shadow(0.035em 0.05em 0 var(--stroke));
-}
-.wordmark__tail path {
-  fill: #fff8fc;
-  stroke: var(--stroke);
-  stroke-width: 9px;
-  stroke-linejoin: round;
-  vector-effect: non-scaling-stroke;
-  paint-order: stroke fill;
+[data-theme="light"] .wordmark {
+  -webkit-text-stroke-color: #fff;
 }
 
 /* ---------- Hero (home only) ------------------------------------------
-   A thin strip of generated sequins (js/sequins.js). The wordmark hangs off
-   its bottom edge like a sewn-on patch. */
+   Magenta, a giant cropped 面倒くさい, and a dry-brush bottom edge. */
 
 .hero {
   position: relative;
-  z-index: 6;
-  height: var(--banner-height);
+  z-index: 6; /* above the sticky dock, so its brush edge isn't covered on phones */
+  height: calc(var(--hero-height) + var(--brush-edge));
+  margin-bottom: calc(var(--brush-edge) * -0.6);
+  overflow: hidden;
+  background: var(--hero-bg);
+  transition: background-color 0.9s ease;
+  --edge: linear-gradient(#000 0 0) top / 100% calc(100% - var(--brush-edge) + 1px) no-repeat,
+    url("/images/brush/brush.png") bottom left / max(100%, 1200px) var(--brush-edge) no-repeat;
+  -webkit-mask: var(--edge);
+  mask: var(--edge);
 }
 
-.sequins {
+.hero__kanji {
   position: absolute;
-  inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
-  background: #0a0006;
-}
-
-.hero__inner {
-  position: relative;
-  max-width: 78rem;
-  height: 100%;
-  margin: 0 auto;
-}
-
-.hero__mark {
-  position: absolute;
-  left: 1.25rem;
-  bottom: calc(var(--text-wordmark) * -0.5);
-  font-size: var(--text-wordmark);
+  left: -1.5rem;
+  top: calc(var(--text-kanji) * -0.28);
+  white-space: nowrap;
+  font: 400 var(--text-kanji) / 1 "Dela Gothic One", sans-serif;
+  letter-spacing: -0.04em;
+  color: var(--kanji);
+  -webkit-text-stroke: 0.09em var(--kanji-stroke);
+  paint-order: stroke fill;
+  text-shadow: 0.03em 0.04em 0 var(--kanji-shadow);
   text-decoration: none;
-  color: inherit;
+  transform: rotate(-4deg);
+  transition: color 0.9s ease;
+  user-select: none;
 }
-.hero__mark:hover {
+.hero__kanji:hover {
   background: none;
+  color: var(--kanji);
 }
 
 /* the little sewn-in label */
 .hero__sub {
   position: absolute;
   right: 1.25rem;
-  bottom: 0.75rem;
+  bottom: calc(var(--brush-edge) + 0.6rem);
   margin: 0;
   font-size: var(--pixel-1);
   letter-spacing: 0.08em;
   color: #fff8fc;
-  background: rgb(10 0 6 / 0.8);
+  background: rgb(13 5 9 / 0.85);
   padding: 0.3rem 0.6rem;
 }
 
-/* Room for the hanging patch. */
-.is-home .content {
-  padding-top: calc(var(--text-wordmark) * 0.75 + 1.5rem);
-}
-
 @media (max-width: 899.98px) {
+  :root {
+    --hero-height: 7rem;
+    --text-kanji: 11rem;
+  }
   .hero__sub {
     display: none;
+  }
+  .hero {
+    margin-bottom: 0; /* the top bar sits right under the edge, not beneath it */
   }
 }
 
@@ -296,39 +342,14 @@ pre {
 
 .dock__mark {
   display: inline-block;
-  font-size: var(--text-wordmark-docked);
+  font-size: var(--text-wordmark);
   text-decoration: none;
-  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.3);
 }
 .dock__mark:hover {
   background: none;
 }
 
-/* On home the docked mark waits until the hero scrolls away. */
-.is-home:not(.is-docked) .dock__mark {
-  opacity: 0;
-  transform: translateY(-0.6rem) scale(0.7);
-  pointer-events: none;
-}
 
-/* Experiment: sequins inside the letters when docked. Delete this block to cut it. */
-.wordmark--sequin-fill .wordmark__text {
-  color: transparent;
-  background:
-    linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.9) 50%, transparent 60%) 120% 0 / 300% 100% no-repeat,
-    url("/images/sequins.webp") 0 0 / auto 100% repeat-x;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-stroke: 0.025em #fff8fc;
-  text-shadow: none;
-  filter: drop-shadow(0.03em 0.04em 0 #1c1d26) saturate(1.25) brightness(1.15);
-}
-.wordmark--sequin-fill .wordmark__tail path {
-  fill: var(--accent);
-}
-.wordmark--dock .wordmark__tail path {
-  stroke-width: 3.5px;
-}
 
 .nav {
   display: flex;
@@ -342,8 +363,30 @@ pre {
   font-size: var(--pixel-2);
   line-height: 1.3;
 }
+/* Current page: a yellow highlighter swipe behind the word. */
+.nav a {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+}
 .nav a[aria-current="page"] {
-  color: var(--accent);
+  color: var(--hl-ink);
+}
+.nav a[aria-current="page"]::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 -0.3rem -0.05rem 0;
+  background: var(--hl);
+  -webkit-mask: url("/images/brush/k-top.png") 0 0 / 100% 100% no-repeat;
+  mask: url("/images/brush/k-top.png") 0 0 / 100% 100% no-repeat;
+}
+.nav a:hover {
+  background: none;
+  color: var(--ink);
+}
+.nav a[aria-current="page"]:hover {
+  color: var(--hl-ink);
 }
 
 .theme-toggle {
@@ -371,8 +414,8 @@ pre {
 .theme-toggle button[aria-pressed="true"] {
   filter: none;
   opacity: 1;
-  border-color: var(--accent);
-  box-shadow: 0 0 0 2px var(--accent);
+  border-color: transparent;
+  background: var(--hl);
 }
 
 .menu-button {
@@ -399,13 +442,15 @@ pre {
   padding: 2.5rem 1.25rem 4rem;
 }
 
+
 /* Desktop: dock is a left sidebar. */
 @media (min-width: 900px) {
   .shell {
     display: grid;
     grid-template-columns: var(--sidebar-width) minmax(0, 1fr);
-    gap: 2.5rem;
+    gap: var(--gutter);
     padding: 0 1.5rem;
+    position: relative;
   }
   .dock {
     align-self: start;
@@ -428,8 +473,35 @@ pre {
     max-width: var(--column-width);
     padding: 2.75rem 0 5rem;
   }
-  .is-home .dock {
-    padding-top: calc(var(--text-wordmark) * 0.75 + 1.5rem);
+  .dock,
+  .content {
+    padding-top: 3.5rem;
+  }
+
+  /* The rule: a deliberate dab, then the brush dragged down the page. */
+  .shell::before,
+  .shell::after {
+    content: "";
+    position: absolute;
+    pointer-events: none;
+    background: var(--brush-ink);
+    transition: background-color 0.9s ease;
+  }
+  .shell::after {
+    top: 3.4rem;
+    left: calc(1.5rem + var(--sidebar-width) + var(--gutter) / 2 - 26px);
+    width: 64px;
+    height: 76px;
+    -webkit-mask: url("/images/brush/dab.png") 0 0 / 100% 100% no-repeat;
+    mask: url("/images/brush/dab.png") 0 0 / 100% 100% no-repeat;
+  }
+  .shell::before {
+    top: calc(3.4rem + 46px);
+    bottom: 3rem;
+    left: calc(1.5rem + var(--sidebar-width) + var(--gutter) / 2 - 10px);
+    width: var(--rule-width);
+    -webkit-mask: url("/images/brush/rule.png") 0 0 / 100% 100% no-repeat;
+    mask: url("/images/brush/rule.png") 0 0 / 100% 100% no-repeat;
   }
 }
 
@@ -443,11 +515,10 @@ pre {
     min-height: 3.75rem;
     padding: 0.4rem 1rem;
     background: var(--bg);
-    border-bottom: 1px solid var(--line);
     transition: background-color 0.9s ease;
   }
   .dock__mark {
-    font-size: calc(var(--text-wordmark-docked) * 0.75);
+    font-size: calc(var(--text-wordmark) * 0.8);
   }
   .menu-button {
     display: block;
@@ -472,6 +543,7 @@ pre {
     flex-direction: column;
   }
 }
+
 
 /* ---------- Listings -------------------------------------------------- */
 
@@ -696,13 +768,39 @@ pre {
   background: var(--surface);
   border: 1px solid var(--line);
 }
+/* Code blocks are framed in brush, written in stroke order:
+   1 the left side (its own stroke, lifts off early), 2 top → shoulder → right
+   side → a hook pulled up and in, 3 the bottom. The frame sits outside the
+   block, so the scrolling happens on <code>, not <pre>. */
 .prose pre {
+  position: relative;
+  margin: 2.25rem 0.5rem 2.25rem 1.75rem;
+  padding: 1.5rem 2.2rem 1.9rem 1.7rem;
   font-size: var(--pixel-2);
   line-height: 1.5;
-  padding: 1rem 1.15rem;
+  overflow: visible;
+  background: var(--code-bg) !important; /* Lumis sets its theme background inline */
+}
+.prose pre > code {
+  display: block;
   overflow-x: auto;
-  border: 1px solid var(--line);
-  border-left: 3px solid var(--accent);
+}
+.prose pre::before {
+  content: "";
+  position: absolute;
+  inset: -12px -16px -10px -14px;
+  pointer-events: none;
+  background: var(--brush-ink);
+  --m: url("/images/brush/vleft.png") left 0 top 8px / 27px calc(100% - 8px - 34px) no-repeat,
+    url("/images/brush/h-dab.png") left 0 top -8px / 48px 38px no-repeat,
+    url("/images/brush/kt.png") left 38px top -1px / calc(100% - 38px - 38px) 27px no-repeat,
+    url("/images/brush/k-corner.png") right 0 top 0 / 45px 54px no-repeat,
+    url("/images/brush/k-down.png") right 6px top 42px / 24px calc(100% - 42px - 46px) no-repeat,
+    url("/images/brush/k-hook.png") right 4px bottom 0 / 53px 60px no-repeat,
+    url("/images/brush/h-dab.png") left 30px bottom -2px / 40px 32px no-repeat,
+    url("/images/brush/hbottom.png") left 62px bottom 4px / calc(100% - 62px - 36px) 22px no-repeat;
+  -webkit-mask: var(--m);
+  mask: var(--m);
 }
 /* Lumis picks its colors with light-dark(); point it at our theme, not the OS. */
 [data-theme="light"] .lumis {
@@ -713,22 +811,78 @@ pre {
   color-scheme: dark;
 }
 
-/* GitHub-style alerts from MDEx */
+/* GitHub-style alerts from MDEx are post-it notes. The paper and the shadow
+   under its curled corner are pseudo-elements behind the text, so the alert's
+   own box never rotates. */
+.content {
+  isolation: isolate;
+}
 .markdown-alert {
-  margin: 0 0 1.5rem;
-  padding: 0.75rem 1rem;
-  border: 1px dashed var(--accent);
-  background: var(--surface);
+  position: relative;
+  margin: 2.5rem 1rem 2.75rem 1.75rem;
+  max-width: 32rem;
+  padding: 1.5rem 1.6rem 1.8rem;
+  color: var(--paper-ink);
+}
+.markdown-alert > * {
+  rotate: -1.4deg;
 }
 .markdown-alert > :last-child {
   margin-bottom: 0;
 }
+.markdown-alert::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  rotate: -1.4deg;
+  border-radius: 1px 2px 46% 3px / 1px 2px 10px 4px; /* the bottom-right lifts off the page */
+  background:
+    linear-gradient(180deg, rgb(214 150 0 / 0.16), transparent 20%),
+    radial-gradient(70% 45% at 100% 100%, rgb(255 246 200 / 0.75), transparent 70%),
+    linear-gradient(175deg, var(--paper-hi), var(--paper) 55%, var(--paper-lo));
+  box-shadow:
+    0 1px 1px var(--paper-contact),
+    0 2px 6px -2px var(--paper-contact);
+}
+.markdown-alert::after {
+  content: "";
+  position: absolute;
+  z-index: -2;
+  right: 8px;
+  bottom: -4px;
+  width: 52%;
+  height: 38%;
+  rotate: 3deg;
+  background: var(--paper-shadow);
+  filter: blur(9px);
+}
+.markdown-alert-warning,
+.markdown-alert-caution {
+  --paper: #ffb3d6;
+  --paper-hi: #ffc6e0;
+  --paper-lo: #f7a0c8;
+  --paper-ink: #3a1028;
+  --paper-label: #9c1c5c;
+}
+.markdown-alert a {
+  color: inherit;
+}
+.markdown-alert :not(pre) > code {
+  background: rgb(255 255 255 / 0.4);
+  border-color: rgb(0 0 0 / 0.12);
+  color: inherit;
+}
 .markdown-alert-title {
   font-family: "Departure Mono", ui-monospace, monospace;
   font-size: var(--pixel-1);
-  text-transform: lowercase;
-  color: var(--accent);
-  margin-bottom: 0.25rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--paper-label);
+  margin-bottom: 0.3rem;
+}
+.markdown-alert-title svg {
+  display: none;
 }
 
 /* ---------- Doodles (reMarkable) -------------------------------------- */
@@ -755,10 +909,10 @@ pre {
   height: auto;
 }
 .doodle figcaption {
-  margin-top: 0.4rem;
-  font-family: "Cookie", cursive;
-  font-size: 1.45rem;
-  line-height: 1.1;
+  margin-top: 0.5rem;
+  font-family: "Departure Mono", ui-monospace, monospace;
+  font-size: var(--pixel-1);
+  line-height: 1.4;
   color: var(--ink-soft);
   text-align: center;
 }
@@ -795,12 +949,25 @@ pre {
 
 /* ---------- Footer ---------------------------------------------------- */
 
+/* The banner's brush edge, flipped: wisps trail up into the page. */
 .footer {
-  border-top: 1px solid var(--line);
-  padding: 1.75rem 1.25rem 2.5rem;
+  margin-top: 2rem;
+  padding: 4.5rem 1.25rem 2.5rem;
   text-align: center;
   font-size: var(--pixel-1);
-  color: var(--ink-soft);
+  color: var(--hero-ink);
+  background: var(--hero-bg);
+  transition: background-color 0.9s ease;
+  --edge: url("/images/brush/brush-up.png") 0 0 / max(100%, 1200px) var(--brush-edge) no-repeat,
+    linear-gradient(#000 0 0) bottom / 100% calc(100% - var(--brush-edge) + 1px) no-repeat;
+  -webkit-mask: var(--edge);
+  mask: var(--edge);
+}
+.footer a {
+  color: inherit;
+  background: none;
+  text-decoration-color: currentColor;
+  text-decoration-thickness: 1px;
 }
 .footer__links {
   list-style: none;
@@ -818,6 +985,7 @@ pre {
   display: inline-block;
 }
 
+
 /* ---------- Motion ---------------------------------------------------- */
 
 @keyframes sweep-fill {
@@ -834,42 +1002,17 @@ pre {
   }
 }
 
-/* One sweep: the random docked shimmer (site.js toggles .is-sweeping and
-   ripples the banner canvas at the same moment). */
-.is-sweeping .wordmark--sequin-fill .wordmark__text {
+/* One sweep: the random shimmer across the docked wordmark (site.js). */
+.is-sweeping .wordmark--dock {
   animation: sweep-fill 1.8s ease-in-out;
 }
 
 /* Obnoxious: never calm down. */
-[data-theme="obnoxious"] .wordmark--sequin-fill .wordmark__text {
+[data-theme="obnoxious"] .wordmark--dock {
   animation: sweep-fill 2.4s ease-in-out infinite;
-}
-[data-theme="obnoxious"] .page-title,
-[data-theme="obnoxious"] .post__title {
-  text-shadow:
-    0 0 18px rgb(255 121 198 / 0.55),
-    2px 2px 0 #ff2fa6;
 }
 [data-theme="obnoxious"] .moai {
   animation: blink 1.1s steps(1) infinite;
-}
-
-/* Readable islands on the sequins. No borders, no padding changes, so
-   nothing moves when the theme switches: the sequins just fade to dark
-   as they reach the content. */
-[data-theme="obnoxious"] .content,
-[data-theme="obnoxious"] .dock__menu,
-[data-theme="obnoxious"] .footer {
-  background: var(--bg);
-  box-shadow: 0 0 2.5rem 1.75rem var(--bg);
-}
-@media (max-width: 899.98px) {
-  [data-theme="obnoxious"] .dock {
-    background: var(--bg);
-  }
-  [data-theme="obnoxious"] .dock__menu {
-    box-shadow: none;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -884,6 +1027,7 @@ pre {
     stroke-dashoffset: 0;
   }
 }
+
 
 /* ---------- Manifesto ------------------------------------------------- */
 
@@ -920,12 +1064,12 @@ pre {
   text-wrap: balance;
 }
 .manifesto__body > ol:first-of-type > li:hover > strong {
-  background: linear-gradient(transparent 62%, var(--pop) 62% 92%, transparent 92%);
+  background: linear-gradient(transparent 62%, var(--hl) 62% 92%, transparent 92%);
   color: var(--ink);
 }
 [data-theme="dark"] .manifesto__body > ol:first-of-type > li:hover > strong,
 [data-theme="obnoxious"] .manifesto__body > ol:first-of-type > li:hover > strong {
-  background: linear-gradient(transparent 62%, rgb(255 121 198 / 0.45) 62% 92%, transparent 92%);
+  color: var(--hl-ink);
 }
 
 /* Then the calmer register: about + quotidian. */
@@ -944,86 +1088,52 @@ pre {
   color: var(--ink-soft);
 }
 
-/* ---------- Hand-drawn chrome (extra/doodles/chrome/) -----------------
-   Your reMarkable scribbles, used as masks so they take the theme color. */
 
-.nav a[aria-current="page"]::before {
-  content: "";
-  display: inline-block;
-  width: 1.5em;
-  height: 0.75em;
-  margin-right: 0.35em;
-  vertical-align: 0.05em;
-  background: currentColor;
-  -webkit-mask: url("/doodles/chrome/arrow.svg") center / contain no-repeat;
-  mask: url("/doodles/chrome/arrow.svg") center / contain no-repeat;
-}
+/* ---------- Brush strokes (extra/images/brush/, made by tools/brushes/) ----
+   Used as masks, so they take the theme's --brush-ink. Horizontal strokes are
+   always written left to right: a slanted landing (h-dab), then the body. */
 
 .page-title,
 .post__title {
-  position: relative;
-  display: inline-block;
-  padding-bottom: 0.2em;
+  display: block;
 }
 .page-title::after,
 .post__title::after {
   content: "";
-  position: absolute;
-  left: -0.1em;
-  right: 30%;
-  bottom: -0.05em;
-  height: 0.28em;
-  background: var(--accent);
-  -webkit-mask: url("/doodles/chrome/underline.svg") center / 100% 100% no-repeat;
-  mask: url("/doodles/chrome/underline.svg") center / 100% 100% no-repeat;
+  display: block;
+  width: min(70%, 26rem);
+  height: 42px;
+  margin: 0.15rem 0 -0.25rem -0.4rem;
+  background: var(--brush-ink);
+  --m: url("/images/brush/h-dab.png") left 0 top 0 / 52px 42px no-repeat,
+    url("/images/brush/hb.png") left 44px top 7px / calc(100% - 44px) 30px no-repeat;
+  -webkit-mask: var(--m);
+  mask: var(--m);
 }
 
-.post-item__title,
-.nav a {
+/* Post titles in a listing: the swipe paints in under them on hover. */
+.post-item__title {
   position: relative;
+  isolation: isolate;
 }
-.post-item__title:hover,
-.nav a:hover {
+.post-item__title:hover {
   background: none;
   color: var(--ink);
 }
-.post-item__title::after,
-.nav a::after {
+.post-item__title::after {
   content: "";
   position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -0.15em;
-  height: 0.35em;
-  background: var(--accent);
-  -webkit-mask: url("/doodles/chrome/underline.svg") left center / 100% 100% no-repeat;
-  mask: url("/doodles/chrome/underline.svg") left center / 100% 100% no-repeat;
+  z-index: -1;
+  left: -0.3rem;
+  right: -0.4rem;
+  bottom: -0.35em;
+  height: 0.75em;
+  background: var(--hl);
+  -webkit-mask: url("/images/brush/k-top.png") 0 0 / 100% 100% no-repeat;
+  mask: url("/images/brush/k-top.png") 0 0 / 100% 100% no-repeat;
   clip-path: inset(0 100% 0 0);
   transition: clip-path 0.35s cubic-bezier(0.6, 0.1, 0.3, 1);
 }
-.nav a::after {
-  left: 0.5rem;
-  right: 0.5rem;
-  bottom: 0;
-}
-.post-item__title:hover::after,
-.nav a:hover::after {
+.post-item__title:hover::after {
   clip-path: inset(0 0 0 0);
-}
-
-.theme-toggle button {
-  position: relative;
-}
-.theme-toggle button[aria-pressed="true"] {
-  border-color: transparent;
-  box-shadow: none;
-}
-.theme-toggle button[aria-pressed="true"]::after {
-  content: "";
-  position: absolute;
-  inset: -0.3rem;
-  background: var(--accent);
-  -webkit-mask: url("/doodles/chrome/circle.svg") center / contain no-repeat;
-  mask: url("/doodles/chrome/circle.svg") center / contain no-repeat;
-  pointer-events: none;
 }

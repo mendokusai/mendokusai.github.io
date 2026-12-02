@@ -18,30 +18,11 @@
 
   const mutedTheme = () => store.get("theme") || (systemDark.matches ? "dark" : "light");
 
-  // ---- Sequins ---------------------------------------------------------
-
-  let banner = null;
-  let tileReady = false;
-
-  const VEILS = { dark: "rgba(40,42,54,.22)", light: "rgba(247,245,251,.08)", obnoxious: null };
-
-  function sequinsFor(theme) {
-    banner?.setMode(theme === "obnoxious" ? "obnoxious" : "calm", VEILS[theme]);
-    if (theme === "obnoxious" && !tileReady && window.Sequins) {
-      // Same generator as the banner, so the page and the banner match.
-      const t = Sequins.tile(11);
-      root.style.setProperty("--sequin-tile", `url(${t.url})`);
-      root.style.setProperty("--sequin-tile-size", `${t.width}px ${t.height}px`);
-      tileReady = true;
-    }
-  }
-
   function applyTheme(theme) {
     root.dataset.theme = theme;
     document.querySelectorAll("[data-set-theme]").forEach((b) => {
       b.setAttribute("aria-pressed", String(b.dataset.setTheme === theme));
     });
-    sequinsFor(theme);
   }
 
   function settle() {
@@ -49,18 +30,6 @@
     delete root.dataset.shock;
     store.set("shocked", "1", sessionStorage);
     applyTheme(mutedTheme());
-    banner?.ripple(); // one last flourish as it calms down
-  }
-
-  // ---- Docking ----------------------------------------------------------
-
-  function watchHero() {
-    const hero = document.querySelector("[data-hero]");
-    if (!hero) return;
-    new IntersectionObserver(
-      ([entry]) => document.body.classList.toggle("is-docked", !entry.isIntersecting),
-      { threshold: 0, rootMargin: "-40px 0px 0px 0px" }
-    ).observe(hero);
   }
 
   // ---- Menu (🍔 / 🍽️) ---------------------------------------------------
@@ -84,7 +53,6 @@
     setTimeout(() => {
       if (!document.hidden && root.dataset.theme !== "obnoxious") {
         root.classList.add("is-sweeping");
-        banner?.ripple();
         setTimeout(() => root.classList.remove("is-sweeping"), SWEEP_MS + 100);
       }
       scheduleSweep();
@@ -133,9 +101,6 @@
   // ---- Boot -------------------------------------------------------------
 
   document.addEventListener("DOMContentLoaded", () => {
-    const canvas = document.querySelector("[data-sequins]");
-    if (canvas && window.Sequins) banner = Sequins.banner(canvas, { still: calm, missing: 3 });
-
     applyTheme(root.dataset.theme);
 
     document.querySelectorAll("[data-set-theme]").forEach((b) => {
@@ -152,11 +117,10 @@
 
     if ("shock" in root.dataset) setTimeout(settle, SHOCK_MS);
 
-    watchHero();
     wireMenu();
     wireDoodles();
     if (!calm) scheduleSweep();
 
-    console.log("%cmendokusai! 🗿", "font: 2em Cookie, cursive; color: #ff79c6");
+    console.log("%c面倒くさい 🗿", "font: 2em 'Dela Gothic One', sans-serif; color: #ffc916; background: #ff1f9e; padding: 0 .3em");
   });
 })();

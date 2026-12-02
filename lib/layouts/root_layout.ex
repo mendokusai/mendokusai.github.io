@@ -68,12 +68,10 @@ defmodule Site.RootLayout do
         <meta name="twitter:card" content="summary_large_image" />
 
         <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
-        <link rel="preload" href="/fonts/cookie.woff2" as="font" type="font/woff2" crossorigin />
+        <link rel="preload" href="/fonts/dela-gothic-one.woff2" as="font" type="font/woff2" crossorigin />
         <link rel="stylesheet" href="/css/site.css" />
         <script>
           <%= Phoenix.HTML.raw(@boot_script) %>
-        </script>
-        <script src="/js/sequins.js" defer>
         </script>
         <script src="/js/site.js" defer>
         </script>
@@ -86,23 +84,19 @@ defmodule Site.RootLayout do
         </script>
       </head>
 
-      <body class={if @home?, do: "is-home", else: "is-inner is-docked"}>
+      <body class={if @home?, do: "is-home", else: "is-inner"}>
         <a class="skip" href="#content">Skip to content</a>
 
-        <header :if={@home?} class="hero" data-hero>
-          <canvas class="sequins" data-sequins aria-hidden="true"></canvas>
-          <div class="hero__inner">
-            <a href="/" class="hero__mark" aria-label="mendokusai! home">
-              <.wordmark class="wordmark--hero" />
-            </a>
-            <p class="hero__sub">Ryan Pauley · internet::applications</p>
-          </div>
+        <%!-- Three layers: magenta, the giant cropped kanji, and (in the dock) the romaji. --%>
+        <header :if={@home?} class="hero">
+          <a href="/" class="hero__kanji" lang="ja" aria-label="mendokusai! home">面倒くさい</a>
+          <p class="hero__sub">Ryan Pauley · internet::applications</p>
         </header>
 
         <div class="shell">
           <aside class="dock" data-dock>
             <a href="/" class="dock__mark" aria-label="mendokusai! home">
-              <.wordmark class="wordmark--dock wordmark--sequin-fill" />
+              <.wordmark class="wordmark--dock" />
             </a>
             <button
               type="button"
