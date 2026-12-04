@@ -9,6 +9,7 @@ defmodule Site.PostTweaks do
       `slug:` frontmatter key.
     * Adds `:reading_minutes`.
     * Expands `{% doodle file.svg margin "caption" %}` lines. See `Site.Doodle`.
+    * Swaps `:name:` for custom emoji images. See `Site.Emoji`.
   """
   use Tableau.Extension, key: :post_tweaks, priority: 150
 
@@ -28,7 +29,7 @@ defmodule Site.PostTweaks do
 
   defp tweak(post) do
     slug = post[:slug] || slug_from_file(post.file)
-    body = Site.Doodle.expand(post.body)
+    body = post.body |> Site.Doodle.expand() |> Site.Emoji.expand()
 
     post
     |> Map.put(:slug, slug)

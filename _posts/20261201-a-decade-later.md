@@ -6,36 +6,72 @@ summary: The old page was a GIF, a typing effect, and a moai. It held up for ten
 draft: true
 ---
 
-> [!NOTE]
-> Draft written by Claude from our planning chat. Rewrite freely, then delete `draft: true`.
+I used to do a blog back when it was the thing to do. I enjoyed it, but mostly I had a job where I could do it. I had the time to sit at a desk and learn `HTML`, `jQuery` and how to navigate Blogger to get it up online.
 
-In 2016 I put up a page. It picked a random GIF out of six, typed my name out one letter at a time with React Typist, and blinked a 🗿 at you when it was done. I was pretty pleased with myself. It was more than a static page! It *moved*!
+Now, with Claude, what's to stop you? Oh sure, there's the fear of being DoXXed, having your public software hacked, your details stolen, your GitHub Actions being turned into a bot army printer _for someone else_, and so many more horrible things! Wait, why am I doing this? Oh right, because it felt like a good thing to do again.
 
-Then I left it alone for ten years.
+In [2016](/2016/) I put up _this_ rudimentary GitHub page, and it's sat there quietly serving a mainly static page for a long while. It's always annoyed me that it never did more, or I never posted more, so I'm going to try to do so. At least twice, and then I'll let it languish again for another decade.
 
-{% doodle moai-placeholder.svg margin "placeholder doodle, replace me" %}
+> [!NOTE] Promises
+> - I'll try desperately not to lean into Claude to do the writing for me.
+>
+> - I will lean into Claude to set up any and all work to format and make building the page as easy as possible.
+>
+> - I may check it for spelling and grammar.
 
-Not on purpose. Software is the day job, parenting is the other half, and "I should really use my site for something" is the kind of thought that loses every time to "it's 9pm and I'm tired." Every year or so I'd look at it, think *I'll redo this properly*, and close the tab. The old one is still up at [/2016](/2016/), unchanged, if you want to see what that looked like.
+I do spend the day in the terminal, so I tend to be pretty tired of it by happy hour. Still, the job has changed so dramatically in the past few years that it warrants comment.
 
-## What changed
+When this was first started, everything was a framework. I think the appeal of the github.io page (for me) was that we didn't need to strike up a whole webapp for a change just to deliver some text. Of course, you could wire in a Hugo or _something_ to build a web presence if you wanted, but you didn't have to.
 
-This time I gave myself a rule: build it once, let it run forever.
+Now the landscape is bizarro. Want to build a full-fidelity clone of a properly dense application? [1M tokens later] There you go. Oh, you want it purple? [1K tokens later] Done!
 
-- **It's Elixir.** I write Elixir all day, so the site is built with [Tableau](https://github.com/elixir-tools/tableau), a static site generator in a language I can actually debug at 9pm. The output is plain HTML, so if Tableau ever goes away, the site doesn't.
-- **Writing is a markdown file.** Drop it in a folder, push, and it's live. No CMS, no dashboard, no account I'll forget the password to.
-- **It still moves.** The sequins up top shimmer once when you arrive and then calm down. Every couple of minutes they catch the light again. Press 🗿 if you want them to never calm down.
+I'm optimistic that this era's going to unveil some really great creativity (did you see the [Austrian Sandwich Simulator?](https://stulle.app/)) :dynotime:
 
-## What it's for
+An example of this newfound golden age is that emoji. Did you catch it? Emoji didn't exist on this application 3 seconds ago, but now they're here and I love it.
 
-Mostly for me: a place to think out loud about software. Partly for anyone wondering who I am and how I work. That's what the [Manifesto](/manifesto) is for.
+```css
+  height: 1.45em;
+  margin: 0 0.05em;
+  vertical-align: -0.38em;
+  --transition: transform 0.15s cubic-bezier(
+  --  0.3, 1.6, 0.5, 1);
+  ++position: relative;
+  ++transition:
+  ++ transform 0.15s cubic-bezier(0.3, 1.6,
+0.5, 1),
+  ++scale 0.2s ease-out;
+}
+/* A line of nothing but emoji goes big, li
+ke Slack. */
+.prose img.emoji--jumbo {
+  height: 2.75em;
+  vertical-align: middle;
+}
+/* Hover: a quick pop to 1.6x. Keep hoverin
+g for a second and it grows on to 3x
+   (the separate `scale` multiplies with th
+e transform: 1.6 x 1.875 = 3).
+   The delay is only on the way in, so lett
+ing go shrinks it straight back. */
+.prose img.emoji:hover {
+  z-index: 2;
+  transform: scale(1.6) rotate(-6deg);
+  scale: 1.875;
+  transition:
+    transform 0.15s cubic-bezier(0.3, 1.6,
+0.5, 1),
+    scale 0.35s cubic-bezier(0.3, 1.4, 0.5,
+ 1) 1s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .prose img.emoji:hover {
+    transform: none;
+    scale: none;
+  }
+}
 
-The other creative stuff I keep promising myself is still TBD. But I have a reMarkable now, so expect some very bad drawings in the margins.
-
-```elixir
-"mendokusai"
-|> String.upcase()
-|> Kernel.<>("!")
-# => "MENDOKUSAI!"
 ```
 
-More soon. Probably. Mendokusai.
+How good is that?
+
+Anyway, this is what I hope to write about. Joy.

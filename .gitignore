@@ -28,3 +28,6 @@ site-*.tar
 
 # Temporary files, for example, from tests.
 /tmp/
+
+# macOS Finder clutter
+.DS_Store

@@ -736,6 +736,83 @@ pre {
   max-width: 100%;
   height: auto;
 }
+/* Custom emoji (:dynotime:), sized to the text around them. See lib/emoji.ex. */
+.prose img.emoji {
+  display: inline-block;
+  width: auto;
+  height: 1.45em;
+  margin: 0 0.05em;
+  vertical-align: -0.38em;
+  position: relative;
+  transition:
+    transform 0.15s cubic-bezier(0.3, 1.6, 0.5, 1),
+    scale 0.2s ease-out;
+}
+/* A line of nothing but emoji goes big, like Slack. */
+.prose img.emoji--jumbo {
+  height: 2.75em;
+  vertical-align: middle;
+}
+/* Hover: a quick pop to 1.6x. Keep hovering for a second and it grows on to 3x
+   (the separate `scale` multiplies with the transform: 1.6 x 1.875 = 3).
+   The delay is only on the way in, so letting go shrinks it straight back. */
+.prose img.emoji:hover {
+  z-index: 2;
+  transform: scale(1.6) rotate(-6deg);
+  scale: 1.875;
+  transition:
+    transform 0.15s cubic-bezier(0.3, 1.6, 0.5, 1),
+    scale 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) 1s;
+}
+@media (prefers-reduced-motion: reduce) {
+  .prose img.emoji:hover {
+    transform: none;
+    scale: none;
+  }
+}
+
+/* Captioned images: <figure><img ...><figcaption>...</figcaption></figure>. */
+.prose figure:not(.doodle) {
+  margin: 1.75rem 0;
+}
+.prose figure:not(.doodle) img {
+  display: block;
+}
+.prose figure:not(.doodle) figcaption {
+  margin-top: 0.5rem;
+  font-family: "Departure Mono", ui-monospace, monospace;
+  font-size: var(--pixel-1);
+  line-height: 1.4;
+  color: var(--ink-soft);
+}
+
+/* class="right" / class="left" on an <img> or a <figure>: text wraps around it.
+   At most 45% of the column; a width="..." on the img makes it smaller. */
+.prose :is(img, figure):is(.left, .right) {
+  max-width: 45%;
+  margin-top: 0.3rem;
+  margin-bottom: 0.75rem;
+}
+.prose figure:is(.left, .right) {
+  width: fit-content;
+}
+.prose :is(img, figure).right {
+  float: right;
+  margin-left: 1.25rem;
+}
+.prose :is(img, figure).left {
+  float: left;
+  margin-right: 1.25rem;
+}
+/* Phones: too narrow to wrap text, so floated images stack full width. */
+@media (max-width: 560px) {
+  .prose :is(img, figure):is(.left, .right) {
+    float: none;
+    display: block;
+    max-width: 100%;
+    margin: 0 0 1.25rem;
+  }
+}
 .prose hr {
   border: 0;
   text-align: center;
@@ -750,6 +827,42 @@ pre {
   padding-left: 1.1rem;
   border-left: 3px solid var(--accent);
   color: var(--ink-soft);
+}
+
+/* Footnotes: [^1] in the text, "[^1]: ..." anywhere; MDEx collects them at the end. */
+.prose .footnote-ref {
+  font-family: "Departure Mono", ui-monospace, monospace;
+  font-size: 0.7em;
+  line-height: 0;
+  margin-left: 0.1em;
+}
+.prose .footnote-ref a {
+  padding: 0 0.2em;
+  text-decoration: none;
+}
+.prose .footnotes {
+  margin-top: 3rem;
+  padding-top: 1rem;
+  border-top: 1px dashed var(--ink-soft);
+  color: var(--ink-soft);
+  font-size: var(--text-small);
+}
+.prose .footnotes ol {
+  padding-left: 1.4rem;
+}
+.prose .footnotes li::marker {
+  font-family: "Departure Mono", ui-monospace, monospace;
+  color: var(--accent);
+}
+.prose .footnotes p {
+  margin: 0 0 0.5rem;
+}
+.prose .footnote-backref {
+  text-decoration: none;
+}
+/* The jump target gets a moment of highlighter so you can find your place. */
+.prose :is(.footnotes li, .footnote-ref a):target {
+  background: color-mix(in srgb, var(--hl) 25%, transparent);
 }
 .prose table {
   border-collapse: collapse;
@@ -1045,22 +1158,24 @@ pre {
   color: var(--accent);
   margin-bottom: 0.35rem;
 }
+/* Inline (not block) so the hover highlighter follows every wrapped line;
+   the ::after break puts the proof on the next line. */
 .manifesto__body > ol:first-of-type > li > strong {
-  display: block;
   color: var(--ink);
   font-size: var(--text-tenet);
   font-weight: 850;
-  line-height: 1.05;
+  line-height: 1.12;
   letter-spacing: -0.035em;
-  margin-bottom: 0.6rem;
-  text-wrap: balance;
+  transition: background-color 0.15s, color 0.15s;
 }
+.manifesto__body > ol:first-of-type > li > strong::after {
+  content: "";
+  display: block;
+  height: 0.6rem;
+}
+/* A full-height highlighter band behind each line, with dark ink on it in every theme. */
 .manifesto__body > ol:first-of-type > li:hover > strong {
-  background: linear-gradient(transparent 62%, var(--hl) 62% 92%, transparent 92%);
-  color: var(--ink);
-}
-[data-theme="dark"] .manifesto__body > ol:first-of-type > li:hover > strong,
-[data-theme="obnoxious"] .manifesto__body > ol:first-of-type > li:hover > strong {
+  background: var(--hl);
   color: var(--hl-ink);
 }
 

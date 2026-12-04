@@ -14,7 +14,12 @@ MIX_ENV=prod mix build # what CI builds, into _site/
 
 ## Write a post
 
-Drop a file in `_posts/`, e.g. `_posts/20261215-something.md`:
+```sh
+mix post.new "Something"                   # today's date, draft: true
+mix post.new "Something" --tags elixir,meta
+```
+
+That writes `_posts/20261215-something.md` (it won't overwrite an existing file). Or make the file by hand:
 
 ```yaml
 ---

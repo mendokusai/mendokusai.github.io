@@ -9,4 +9,17 @@
 #   links:
 #     video: https://youtube.com/...
 #     slides: https://speakerdeck.com/...
-[]
+
+- title: "Pros, Cons, and Quick wins with Elixir escripts"
+  where: "Elixir Sydney"
+  date: 2022-10-11
+  kind: talk
+  links:
+    video: "https://www.youtube.com/watch?v=wl64hsHUwTQ"
+
+- title: "Cross Origin Resource Sharing for Fun & Profit: An idiot's guide to CORs, APIs, & server relationships"
+  where: "CampJS, Melbourne AUS"
+  date: 2015-05-25
+  kind: talk
+  links:
+    program: "https://v.campjs.com/#cors"

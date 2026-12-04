@@ -13,8 +13,7 @@ defmodule Site.HomePage do
     <section class="listing">
       <h1 class="page-title">Latest</h1>
       <p class="lede">
-        Notes from a software engineer who writes Elixir by day, parents by night,
-        and draws badly in the margins.
+        Notes, thoughts, code from a software engineer. Claude has reminded me we can build anything, so why not 2000s era blogging? All opinions are mine alone.
       </p>
 
       <nav :if={length(@sorted_tags) >= 2} class="tag-chips" aria-label="Tags">

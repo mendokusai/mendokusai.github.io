@@ -23,6 +23,7 @@ config :tableau, Tableau.MDExExtension,
     strikethrough: true,
     autolink: true,
     alerts: true,
+    shortcodes: true,
     footnotes: true
   ],
   render: [unsafe: true],
