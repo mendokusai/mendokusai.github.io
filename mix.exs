@@ -1,0 +1,57 @@
+defmodule Site.MixProject do
+  use Mix.Project
+
+  def project do
+    [
+      app: :site,
+      version: "0.1.0",
+      elixir: "~> 1.15",
+      start_permanent: Mix.env() == :prod,
+      compilers: Mix.compilers(),
+      aliases: aliases(),
+      deps: deps()
+    ]
+  end
+
+  # Run "mix help compile.app" to learn about applications.
+  def application do
+    [
+      extra_applications: [:logger]
+    ]
+  end
+
+  # Run "mix help deps" to learn about dependencies.
+  defp deps do
+    [
+      {:tableau, "~> 0.31"},
+      {:tableau_dev_server, "~> 0.1", only: :dev},
+      {:phoenix_live_view, "~> 1.0"},
+      {:mdex, "~> 0.15"},
+      {:lumis_wasm_elixir, "~> 0.26"},
+      {:lumis_wasm_erlang, "~> 0.26"},
+      {:lumis_wasm_heex, "~> 0.26"},
+      {:lumis_wasm_bash, "~> 0.26"},
+      {:lumis_wasm_javascript, "~> 0.26"},
+      {:lumis_wasm_typescript, "~> 0.26"},
+      {:lumis_wasm_css, "~> 0.26"},
+      {:lumis_wasm_html, "~> 0.26"},
+      {:lumis_wasm_json, "~> 0.26"},
+      {:lumis_wasm_yaml, "~> 0.26"},
+      {:lumis_wasm_sql, "~> 0.26"},
+      {:lumis_wasm_diff, "~> 0.26"},
+      {:lumis_wasm_ruby, "~> 0.26"},
+      {:lumis_wasm_go, "~> 0.26"},
+      {:lumis_wasm_rust, "~> 0.26"},
+      {:lumis_wasm_python, "~> 0.26"},
+      {:lumis_wasm_toml, "~> 0.26"},
+      {:lumis_wasm_markdown, "~> 0.26"},
+      {:lumis_wasm_dockerfile, "~> 0.26"}
+    ]
+  end
+
+  defp aliases do
+    [
+      build: ["tableau.build"]
+    ]
+  end
+end
