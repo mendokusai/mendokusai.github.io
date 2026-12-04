@@ -17,7 +17,7 @@ The images had a surprising amount of handmadeness. Swirls, non-straight lines t
 > Revolutionaries carrying cabbage to rise up against a lettuce-based oligarchy
 
 <figure class="right">
-  <img src="/images/improvements/cabbage_detail_a.png" alt="detail of the main image focusing on strokes and what feels human made">
+  <img src="/images/improvements/cabbage_detail_a.webp" alt="detail of the main image focusing on strokes and what feels human made">
   <figcaption>
     Details of the image.
   </figcaption>
@@ -40,9 +40,9 @@ Surprised? Not really, just a heady mix of disappointment and an awareness that 
 
 ### 2026
 
-I decided to run the cabbage revolution prompt again, now that LLMs have grown well beyond laughably bad. The difference is pretty impressive.
+I decided to run the cabbage revolution prompt again, now that image models have grown well beyond laughably bad. The difference is pretty impressive.
 
-<img src="/images/improvements/cabbage_revolution_2026.png" alt="A mass of revolutionaries rioting under a banner of a cabbage, hurling cabbages, are met by an aristocracy made up of people donning lettuce - clearly the ruling class">
+<img src="/images/improvements/cabbage_revolution_2026.webp" alt="A mass of revolutionaries rioting under a banner of a cabbage, hurling cabbages, are met by an aristocracy made up of people donning lettuce - clearly the ruling class">
 
 As long as you don't try to make it be anything else, you're pretty set. I've also found that you can tell ChatGPT to export a sprite sheet, and then instruct it to take those sprites and create an animated GIF, which it's able to pull together easily. Bad, but so easy.
 

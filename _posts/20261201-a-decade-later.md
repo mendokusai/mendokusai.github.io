@@ -3,7 +3,6 @@ title: A Decade Later
 date: 2026-12-01 09:00
 tags: [meta, elixir]
 summary: The old page was a GIF, a typing effect, and a moai. It held up for ten years. Here's what replaced it.
-draft: true
 ---
 
 I used to do a blog back when it was the thing to do. I enjoyed it, but mostly I had a job where I could do it. I had the time to sit at a desk and learn `HTML`, `jQuery` and how to navigate Blogger to get it up online.
@@ -29,47 +28,39 @@ I'm optimistic that this era's going to unveil some really great creativity (did
 
 An example of this newfound golden age is that emoji. Did you catch it? Emoji didn't exist on this application 3 seconds ago, but now they're here and I love it.
 
-```css
-  height: 1.45em;
-  margin: 0 0.05em;
-  vertical-align: -0.38em;
-  --transition: transform 0.15s cubic-bezier(
-  --  0.3, 1.6, 0.5, 1);
-  ++position: relative;
-  ++transition:
-  ++ transform 0.15s cubic-bezier(0.3, 1.6,
-0.5, 1),
-  ++scale 0.2s ease-out;
-}
-/* A line of nothing but emoji goes big, li
-ke Slack. */
-.prose img.emoji--jumbo {
-  height: 2.75em;
-  vertical-align: middle;
-}
-/* Hover: a quick pop to 1.6x. Keep hoverin
-g for a second and it grows on to 3x
-   (the separate `scale` multiplies with th
-e transform: 1.6 x 1.875 = 3).
-   The delay is only on the way in, so lett
-ing go shrinks it straight back. */
-.prose img.emoji:hover {
-  z-index: 2;
-  transform: scale(1.6) rotate(-6deg);
-  scale: 1.875;
-  transition:
-    transform 0.15s cubic-bezier(0.3, 1.6,
-0.5, 1),
-    scale 0.35s cubic-bezier(0.3, 1.4, 0.5,
- 1) 1s;
-}
-@media (prefers-reduced-motion: reduce) {
-  .prose img.emoji:hover {
-    transform: none;
-    scale: none;
-  }
-}
-
+```diff
+ .prose img.emoji {
+   height: 1.45em;
+   margin: 0 0.05em;
+   vertical-align: -0.38em;
+-  transition: transform 0.15s cubic-bezier(0.3, 1.6, 0.5, 1);
++  position: relative;
++  transition:
++    transform 0.15s cubic-bezier(0.3, 1.6, 0.5, 1),
++    scale 0.2s ease-out;
+ }
+ /* A line of nothing but emoji goes big, like Slack. */
+ .prose img.emoji--jumbo {
+   height: 2.75em;
+   vertical-align: middle;
+ }
++/* Hover: a quick pop to 1.6x. Keep hovering for a second and it grows on to 3x
++   (the separate `scale` multiplies with the transform: 1.6 x 1.875 = 3).
++   The delay is only on the way in, so letting go shrinks it straight back. */
+ .prose img.emoji:hover {
++  z-index: 2;
+   transform: scale(1.6) rotate(-6deg);
++  scale: 1.875;
++  transition:
++    transform 0.15s cubic-bezier(0.3, 1.6, 0.5, 1),
++    scale 0.35s cubic-bezier(0.3, 1.4, 0.5, 1) 1s;
+ }
+ @media (prefers-reduced-motion: reduce) {
+   .prose img.emoji:hover {
+     transform: none;
++    scale: none;
+   }
+ }
 ```
 
 How good is that?
