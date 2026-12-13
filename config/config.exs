@@ -60,7 +60,7 @@ config :elixir, :time_zone_database, Tz.TimeZoneDatabase
 
 # Site-wide knobs read by the layouts.
 config :site,
-  goatcounter: nil,
+  goatcounter: "mendokusai",
   author: "Ryan Pauley"
 
 import_config "#{Mix.env()}.exs"
