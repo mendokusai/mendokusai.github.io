@@ -316,8 +316,14 @@ pre {
 
 @media (max-width: 899.98px) {
   :root {
-    --hero-height: 7rem;
-    --text-kanji: 11rem;
+    /* Sized to the screen so all five characters fit (面倒くさい, not just 面倒く);
+       still cropped top and bottom. */
+    --text-kanji: 20.5vw;
+    --hero-height: calc(var(--text-kanji) * 0.62);
+  }
+  .hero__kanji {
+    left: -0.5rem;
+    top: calc(var(--text-kanji) * -0.1);
   }
   .hero__sub {
     display: none;
