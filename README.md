@@ -1,6 +1,6 @@
 # mendokusai!
 
-Ryan Pauley's site. Built with [Tableau](https://github.com/elixir-tools/tableau), deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `master`.
+Ryan Pauley's site. Built with [Tableau](https://github.com/elixir-tools/tableau), deployed to GitHub Pages by `.github/workflows/deploy.yml` on every push to `main`.
 
 The plan and the reasoning behind it are in [PLAN.md](PLAN.md).
 
