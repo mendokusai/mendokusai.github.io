@@ -2,7 +2,8 @@
 title: Hackmas - 2026
 date: 2026-12-31 11:20
 tags: [Hackathon, Elixir, LLM, Agents, Apps]
-summary:
+summary: Hackmas 2026 entry - Lyreboard
+image: /images/hackmas/social-card.png
 ---
 
 <figure>

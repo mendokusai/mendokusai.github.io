@@ -35,6 +35,8 @@ defmodule Site.RootLayout do
         :description,
         assigns.page[:summary] || assigns.page[:description] || @description
       )
+      |> Map.put(:custom_image?, !!assigns.page[:image])
+      |> Map.put(:image_url, image_url(assigns.page[:image] || "/images/og.jpg", config.url))
       |> Map.put(:goatcounter, Application.get_env(:site, :goatcounter))
       |> Map.put(:boot_script, @boot_script)
       |> Map.put(:dev?, Mix.env() == :dev)
@@ -62,9 +64,10 @@ defmodule Site.RootLayout do
         <meta property="og:title" content={@page[:title] || "mendokusai!"} />
         <meta property="og:description" content={@description} />
         <meta property="og:url" content={@site_url <> (@page[:permalink] || "/")} />
-        <meta property="og:image" content={@site_url <> "/images/og.jpg"} />
-        <meta property="og:image:width" content="1200" />
-        <meta property="og:image:height" content="630" />
+        <meta property="og:image" content={@image_url} />
+        <%!-- Only the default card's size is known; a post's own `image:` could be any size. --%>
+        <meta :if={!@custom_image?} property="og:image:width" content="1200" />
+        <meta :if={!@custom_image?} property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
 
         <link rel="preload" href="/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
@@ -137,6 +140,10 @@ defmodule Site.RootLayout do
     """
     |> Phoenix.HTML.Safe.to_iodata()
   end
+
+  # Social cards need absolute URLs. `image:` can be a site path or a full URL.
+  defp image_url("http" <> _ = url, _site_url), do: url
+  defp image_url(path, site_url), do: site_url <> "/" <> String.trim_leading(path, "/")
 
   defp full_title(page) do
     case page[:title] do
