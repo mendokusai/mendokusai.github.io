@@ -810,6 +810,15 @@ pre {
   float: left;
   margin-right: 1.25rem;
 }
+/* class="center" on an <img> or a <figure>: centered in the column, no wrapping. */
+.prose img.center,
+.prose figure.center img {
+  display: block;
+  margin-inline: auto;
+}
+.prose figure.center figcaption {
+  text-align: center;
+}
 /* Phones: too narrow to wrap text, so floated images stack full width. */
 @media (max-width: 560px) {
   .prose :is(img, figure):is(.left, .right) {
